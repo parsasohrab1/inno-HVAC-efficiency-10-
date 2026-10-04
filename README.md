@@ -1,471 +1,471 @@
 # inno-HVAC-efficiency-10-
-# سند الزامات نرم‌افزاری (SRS)
-## سیستم هوشمند کنترل و بهینه‌سازی مصرف برق تجهیزات تهویه مطبوع
+# Software Requirements Specification (SRS)
+## Intelligent System for Control and Optimization of Electricity Consumption of HVAC Equipment
 
 
-## ۱. مقدمه
+## 1. Introduction
 
-### ۱-۱. هدف سند
+### 1-1. Document Purpose
 
-این سند الزامات نرم‌افزاری (Software Requirements Specification - SRS) برای سیستم هوشمند کنترل و بهینه‌سازی مصرف برق تجهیزات تهویه مطبوع تدوین شده است. هدف اصلی این سیستم، کاهش حداقل **۱۰ درصدی مصرف برق** تجهیزات تهویه مطبوع در سطح کشور از طریق کنترل هوشمند دما، مدیریت پیک مصرف، و بهینه‌سازی عملکرد تجهیزات می‌باشد.
+This Software Requirements Specification (SRS) is written for the intelligent system for control and optimization of electricity consumption of HVAC equipment. The main goal of this system is to reduce the electricity consumption of HVAC equipment nationwide by at least **10 percent** through intelligent temperature control, peak consumption management, and equipment performance optimization.
 
-### ۱-۲. دامنه کاربرد
+### 1-2. Application Scope
 
-سیستم برای کلیه تجهیزات تهویه مطبوع شامل کولرهای گازی، کولرهای آبی، اسپیلت، داکت اسپیلت، فن‌کوئل، پکیج، چیلرها و سایر تجهیزات سرمایشی و گرمایشی در بخش‌های خانگی، تجاری، اداری و صنعتی طراحی می‌شود.
+The system is designed for all HVAC equipment including gas coolers, water coolers, split units, duct splits, fan coils, packages, chillers and other cooling and heating equipment in household, commercial, office and industrial sectors.
 
-### ۱-۳. مخاطبان سند
+### 1-3. Document Audience
 
-- تیم توسعه نرم‌افزار و سخت‌افزار
-- ارگان متولی دریافت مجوز کنترل برق (وزارت نیرو / سازمان توانیر)
-- مدیران پروژه و ذی‌نفعان
-- تیم تضمین کیفیت و آزمون
+- Software and hardware development team
+- The authority responsible for granting electricity control permits (Ministry of Energy / Tavanir Organization)
+- Project managers and stakeholders
+- Quality assurance and testing team
 
-### ۱-۴. تعاریف و اختصارات
+### 1-4. Definitions and Abbreviations
 
-| اختصار | معنی کامل |
+| Abbreviation | Full meaning |
 |--------|-----------|
-| HVAC | Heating, Ventilation, and Air Conditioning (گرمایش، تهویه و تهویه مطبوع) |
-| IoT | اینترنت اشیاء |
-| BMS | سیستم مدیریت ساختمان |
-| DR | پاسخگویی تقاضا (Demand Response) |
-| API | رابط برنامه‌نویسی نرم‌افزار |
-| UI | رابط کاربری |
-| SRS | سند الزامات نرم‌افزاری |
+| HVAC | Heating, Ventilation, and Air Conditioning |
+| IoT | Internet of Things |
+| BMS | Building Management System |
+| DR | Demand Response |
+| API | Application Programming Interface |
+| UI | User Interface |
+| SRS | Software Requirements Specification |
 
 
-## ۲. توصیف کلی سیستم
+## 2. General System Description
 
-### ۲-۱. چشم‌انداز محصول
+### 2-1. Product Vision
 
-بر اساس آمار رسمی، **سهم سامانه‌های سرمایشی و تهویه مطبوع از کل برق تولیدی کشور به حدود ۴۰ درصد (معادل ۳۰,۰۰۰ مگاوات) رسیده است**. این در حالی است که بزرگترین نیروگاه تولیدکننده برق کشور، نیروگاه سیکل ترکیبی دماوند با ظرفیت تولید ۲,۸۶۸ مگاوات، تنها **۵ درصد از برق کشور** را تأمین می‌کند.
+According to official statistics, **the share of cooling and air conditioning systems of the country's total generated electricity has reached about 40 percent (equivalent to 30,000 MW)**. Meanwhile, the largest electricity-producing power plant in the country, the Damavand combined-cycle power plant with a generation capacity of 2,868 MW, supplies only **5 percent of the country's electricity**.
 
-با توجه به این ناترازی، سیستم هوشمند تهویه مطبوع با هدف کاهش حداقل ۱۰ درصدی مصرف برق این تجهیزات طراحی می‌شود. تحقق این هدف به معنای کاهش **۳,۰۰۰ مگاوات** از بار پیک مصرف کشور خواهد بود که معادل ظرفیت تولید بیش از یک نیروگاه دماوند است.
+Given this imbalance, the intelligent HVAC system is designed with the goal of reducing the electricity consumption of this equipment by at least 10 percent. Achieving this goal would mean a reduction of **3,000 MW** of the country's peak consumption load, equivalent to the generation capacity of more than one Damavand power plant.
 
-سیستم با ارائه قابلیت‌هایی نظیر پایش برخط و راه‌دور، تشخیص فضاهای فاقد ساکن، کنترل و برنامه‌ریزی از راه‌دور، و تنظیم بهینه دما بر اساس شرایط محیطی داخل و خارج ساختمان، می‌تواند گام مؤثری در حل بحران ناترازی انرژی کشور بردارد.
+By offering capabilities such as online and remote monitoring, detection of unoccupied spaces, remote control and scheduling, and optimal temperature adjustment based on indoor and outdoor conditions, the system can be an effective step toward solving the country's energy imbalance crisis.
 
-### ۲-۲. ویژگی‌های اصلی سیستم
+### 2-2. Main System Features
 
-1. **کنترل هوشمند دما**: تنظیم خودکار دمای نقاط تنظیم (Setpoint) بر اساس شرایط محیطی، حضور افراد، و زمان
-2. **مدیریت پیک مصرف**: کاهش خودکار مصرف در ساعات اوج بار شبکه (پیک مصرف)
-3. **پایش و گزارش‌دهی برخط**: نمایش لحظه‌ای مصرف، دما، رطوبت و وضعیت تجهیزات
-4. **کنترل از راه‌دور**: امکان مدیریت تجهیزات از طریق اپلیکیشن موبایل و وب
-5. **تشخیص خودکار حضور**: قطع یا کاهش توان تجهیزات در فضاهای خالی از ساکن
-6. **اخذ مجوز کنترل برق**: دریافت مجوز از ارگان متولی برای اعمال کنترل مستقیم بر تجهیزات
-7. **ذخیره‌سازی انرژی و جابه‌جایی پیک مصرف**: استفاده از مواد تغییر فازدهنده و سیستم‌های ذخیره‌سازی برای انتقال مصرف از ساعات پیک به ساعات غیرپیک
+1. **Intelligent temperature control**: Automatic adjustment of setpoint temperatures based on environmental conditions, occupancy and time
+2. **Peak consumption management**: Automatic reduction of consumption during grid peak load hours
+3. **Online monitoring and reporting**: Real-time display of consumption, temperature, humidity and equipment status
+4. **Remote control**: Ability to manage equipment through a mobile and web application
+5. **Automatic occupancy detection**: Shutting off or reducing equipment power in unoccupied spaces
+6. **Obtaining electricity control permits**: Obtaining permission from the responsible authority to apply direct control to equipment
+7. **Energy storage and peak shifting**: Using phase-change materials and storage systems to shift consumption from peak to off-peak hours
 
-### ۲-۳. کاربران سیستم
+### 2-3. System Users
 
-| نقش | توضیحات |
+| Role | Description |
 |-----|---------|
-| کاربر نهایی | مالک یا ساکن ساختمان با دسترسی به اپلیکیشن موبایل |
-| مدیر انرژی ساختمان | مسئول مدیریت مصرف انرژی در ساختمان‌های بزرگ |
-| اپراتور شبکه برق | ارگان متولی دریافت مجوز کنترل برق (وزارت نیرو) |
-| مدیر سیستم | مسئول نگهداری و پیکربندی سیستم |
+| End user | Building owner or occupant with access to the mobile application |
+| Building energy manager | Responsible for energy consumption management in large buildings |
+| Electricity grid operator | The authority responsible for granting electricity control permits (Ministry of Energy) |
+| System administrator | Responsible for system maintenance and configuration |
 
-### ۲-۴. مفروضات و وابستگی‌ها
+### 2-4. Assumptions and Dependencies
 
-**مفروضات:**
-- تجهیزات تهویه مطبوع دارای قابلیت اتصال به سیستم کنترل (با یا بدون واسط سخت‌افزاری)
-- وجود زیرساخت ارتباطی مناسب (اینترنت / شبکه سیار) در محل نصب
-- همکاری ارگان متولی در اعطای مجوزهای لازم برای کنترل برق
+**Assumptions:**
+- HVAC equipment can be connected to the control system (with or without a hardware interface)
+- A suitable communication infrastructure (internet / mobile network) exists at the installation site
+- Cooperation of the responsible authority in granting the necessary permits for electricity control
 
-**وابستگی‌ها:**
-- دسترسی به APIهای شبکه برق برای دریافت اطلاعات پیک مصرف
-- هماهنگی با استانداردهای ملی ساختمان (مبحث ۱۹ مقررات ملی ساختمان)
-- انطباق با استانداردهای ASHRAE Guideline 36 برای کنترل کارآمد سیستم‌های HVAC
+**Dependencies:**
+- Access to electricity grid APIs to receive peak consumption information
+- Coordination with the national building standards (Topic 19 of the National Building Regulations)
+- Compliance with ASHRAE Guideline 36 for efficient control of HVAC systems
 
 
-## ۳. الزامات سیستم
+## 3. System Requirements
 
-### ۳-۱. الزامات عملکردی (Functional Requirements)
+### 3-1. Functional Requirements
 
-#### ۳-۱-۱. کنترل و تنظیم دما
+#### 3-1-1. Temperature Control and Adjustment
 
-| شناسه | الزام | اولویت |
+| ID | Requirement | Priority |
 |-------|-------|--------|
-| FR-01 | سیستم باید قادر به دریافت و نمایش دمای لحظه‌ای هر فضا از طریق سنسورهای متصل باشد | بالا |
-| FR-02 | سیستم باید بتواند دمای نقطه تنظیم (Setpoint) را به‌صورت خودکار و هوشمند بر اساس شرایط محیطی تنظیم کند | بالا |
-| FR-03 | سیستم باید امکان تنظیم دستی دما توسط کاربر را از طریق اپلیکیشن فراهم کند | متوسط |
-| FR-04 | سیستم باید قادر به اعمال پروفایل‌های دمایی متفاوت برای ساعات مختلف شبانه‌روز و روزهای هفته باشد | بالا |
-| FR-05 | سیستم باید دمای مطلوب را در محدوده ۲۲ تا ۲۴ درجه سانتی‌گراد (مطابق استاندارد ASHRAE) حفظ کند | بالا |
+| FR-01 | The system must be able to receive and display the instantaneous temperature of each space through connected sensors | High |
+| FR-02 | The system must be able to automatically and intelligently adjust the setpoint temperature based on environmental conditions | High |
+| FR-03 | The system must allow the user to adjust the temperature manually through the application | Medium |
+| FR-04 | The system must be able to apply different temperature profiles for different hours of the day and days of the week | High |
+| FR-05 | The system must maintain the desired temperature in the range of 22 to 24 degrees Celsius (per the ASHRAE standard) | High |
 
-#### ۳-۱-۲. مدیریت پیک مصرف
+#### 3-1-2. Peak Consumption Management
 
-| شناسه | الزام | اولویت |
+| ID | Requirement | Priority |
 |-------|-------|--------|
-| FR-06 | سیستم باید قادر به تشخیص خودکار ساعات پیک مصرف برق بر اساس داده‌های دریافتی از شبکه باشد | بالا |
-| FR-07 | سیستم باید در ساعات پیک، دمای نقطه تنظیم را به‌میزان مشخص (قابل پیکربندی) افزایش دهد (در حالت سرمایش) یا کاهش دهد (در حالت گرمایش) | بالا |
-| FR-08 | سیستم باید امکان خاموش کردن یا کاهش توان تجهیزات در ساعات پیک را با اخذ مجوز از ارگان متولی داشته باشد | بالا |
-| FR-09 | سیستم باید قابلیت ذخیره‌سازی انرژی در ساعات غیرپیک و استفاده از آن در ساعات پیک را فراهم کند | متوسط |
-| FR-10 | سیستم باید قابلیت جابه‌جایی پیک مصرف (Peak Shifting) را از طریق الگوریتم‌های پیش‌بینی بار داشته باشد | بالا |
+| FR-06 | The system must be able to automatically detect peak electricity consumption hours based on data received from the grid | High |
+| FR-07 | During peak hours, the system must raise (in cooling mode) or lower (in heating mode) the setpoint temperature by a specified (configurable) amount | High |
+| FR-08 | The system must be able to shut off or reduce equipment power during peak hours with permission from the responsible authority | High |
+| FR-09 | The system must provide the ability to store energy during off-peak hours and use it during peak hours | Medium |
+| FR-10 | The system must have peak shifting capability through load forecasting algorithms | High |
 
-#### ۳-۱-۳. تشخیص حضور و اشغال فضا
+#### 3-1-3. Occupancy Detection
 
-| شناسه | الزام | اولویت |
+| ID | Requirement | Priority |
 |-------|-------|--------|
-| FR-11 | سیستم باید از طریق سنسورهای حضور، وضعیت اشغال هر فضا را تشخیص دهد | بالا |
-| FR-12 | سیستم باید در صورت خالی بودن فضا به‌مدت بیش از زمان تنظیم‌شده، تجهیزات تهویه را خاموش یا به حالت کم‌مصرف ببرد | بالا |
-| FR-13 | سیستم باید با تشخیص ورود افراد به فضا، تجهیزات را مجدداً راه‌اندازی کند | بالا |
-| FR-14 | سیستم باید امکان تنظیم زمان تأخیر برای تشخیص خالی بودن فضا را فراهم کند | متوسط |
+| FR-11 | The system must detect the occupancy status of each space through presence sensors | High |
+| FR-12 | If a space has been empty for longer than the configured time, the system must turn off the HVAC equipment or put it in a low-power mode | High |
+| FR-13 | The system must restart the equipment upon detecting people entering the space | High |
+| FR-14 | The system must allow setting the delay time for detecting that a space is empty | Medium |
 
-#### ۳-۱-۴. پایش و گزارش‌دهی
+#### 3-1-4. Monitoring and Reporting
 
-| شناسه | الزام | اولویت |
+| ID | Requirement | Priority |
 |-------|-------|--------|
-| FR-15 | سیستم باید مصرف برق لحظه‌ای، تجمعی و میانگین هر تجهیز را نمایش دهد | بالا |
-| FR-16 | سیستم باید گزارش‌های روزانه، هفتگی و ماهانه مصرف برق تولید کند | بالا |
-| FR-17 | سیستم باید نمودارهای مقایسه‌ای مصرف قبل و بعد از نصب سیستم هوشمند ارائه دهد | بالا |
-| FR-18 | سیستم باید هشدارهای مربوط به مصرف غیرعادی یا خرابی تجهیزات را به کاربر اعلام کند | متوسط |
-| FR-19 | سیستم باید قابلیت محاسبه و نمایش میزان صرفه‌جویی واقعی (به درصد و مگاوات) را داشته باشد | بالا |
-| FR-20 | سیستم باید گزارش‌های استاندارد برای ارائه به ارگان متولی (وزارت نیرو) تولید کند | بالا |
+| FR-15 | The system must display the instantaneous, cumulative and average electricity consumption of each device | High |
+| FR-16 | The system must generate daily, weekly and monthly electricity consumption reports | High |
+| FR-17 | The system must provide comparative charts of consumption before and after installing the intelligent system | High |
+| FR-18 | The system must notify the user of abnormal consumption or equipment failure alerts | Medium |
+| FR-19 | The system must be able to calculate and display the actual savings (in percent and MW) | High |
+| FR-20 | The system must generate standard reports for submission to the responsible authority (Ministry of Energy) | High |
 
-#### ۳-۱-۵. کنترل از راه‌دور
+#### 3-1-5. Remote Control
 
-| شناسه | الزام | اولویت |
+| ID | Requirement | Priority |
 |-------|-------|--------|
-| FR-21 | سیستم باید از طریق اپلیکیشن موبایل (اندروید و iOS) قابل کنترل باشد | بالا |
-| FR-22 | سیستم باید از طریق پنل وب (Web Dashboard) قابل دسترسی و مدیریت باشد | بالا |
-| FR-23 | سیستم باید امکان کنترل همزمان چندین ساختمان یا واحد را برای مدیران انرژی فراهم کند | متوسط |
-| FR-24 | سیستم باید امکان برنامه‌ریزی زمانبند (Scheduler) برای روشن/خاموش و تنظیم دما را داشته باشد | بالا |
+| FR-21 | The system must be controllable through a mobile application (Android and iOS) | High |
+| FR-22 | The system must be accessible and manageable through a web panel (Web Dashboard) | High |
+| FR-23 | The system must allow energy managers to control several buildings or units simultaneously | Medium |
+| FR-24 | The system must have a scheduler for on/off and temperature setting | High |
 
-#### ۳-۱-۶. اخذ مجوز و هماهنگی با ارگان متولی
+#### 3-1-6. Obtaining Permits and Coordination with the Responsible Authority
 
-| شناسه | الزام | اولویت |
+| ID | Requirement | Priority |
 |-------|-------|--------|
-| FR-25 | سیستم باید دارای مکانیزم احراز هویت و اخذ مجوز از ارگان متولی (وزارت نیرو) برای اعمال کنترل بر تجهیزات باشد | بالا |
-| FR-26 | سیستم باید قادر به دریافت و اجرای فرمان‌های کنترلی از سمت شبکه برق (Demand Response) باشد | بالا |
-| FR-27 | سیستم باید سوابق کامل کنترل‌های اعمال‌شده توسط ارگان متولی را ثبت و نگهداری کند | بالا |
-| FR-28 | سیستم باید امکان لغو یا اصلاح دستی کنترل‌های اعمال‌شده توسط ارگان متولی را برای کاربر فراهم کند (با اولویت دستور کاربر) | متوسط |
+| FR-25 | The system must have a mechanism for authentication and obtaining permission from the responsible authority (Ministry of Energy) to apply control to equipment | High |
+| FR-26 | The system must be able to receive and execute control commands from the electricity grid (Demand Response) | High |
+| FR-27 | The system must record and retain the complete history of controls applied by the responsible authority | High |
+| FR-28 | The system must allow the user to manually cancel or modify controls applied by the responsible authority (with the user's command taking priority) | Medium |
 
-#### ۳-۱-۷. یکپارچگی و ارتباطات
+#### 3-1-7. Integration and Communications
 
-| شناسه | الزام | اولویت |
+| ID | Requirement | Priority |
 |-------|-------|--------|
-| FR-29 | سیستم باید از پروتکل‌های استاندارد ارتباطی (MQTT، Modbus، BACnet) پشتیبانی کند | بالا |
-| FR-30 | سیستم باید قابلیت اتصال به سیستم‌های مدیریت ساختمان (BMS) موجود را داشته باشد | بالا |
-| FR-31 | سیستم باید دارای API باز برای یکپارچه‌سازی با سامانه‌های第三方 باشد | متوسط |
+| FR-29 | The system must support standard communication protocols (MQTT, Modbus, BACnet) | High |
+| FR-30 | The system must be able to connect to existing Building Management Systems (BMS) | High |
+| FR-31 | The system must have an open API for integration with third-party systems | Medium |
 
 
-### ۳-۲. الزامات غیرعملکردی (Non-Functional Requirements)
+### 3-2. Non-Functional Requirements
 
-#### ۳-۲-۱. عملکرد (Performance)
+#### 3-2-1. Performance
 
-| شناسه | الزام | اولویت |
+| ID | Requirement | Priority |
 |-------|-------|--------|
-| NFR-01 | تأخیر (Latency) در ارسال فرمان کنترلی به تجهیزات نباید از ۲ ثانیه تجاوز کند | بالا |
-| NFR-02 | سیستم باید توانایی مدیریت همزمان حداقل ۱۰,۰۰۰ تجهیزات را داشته باشد | بالا |
-| NFR-03 | زمان پاسخ‌دهی UI نباید از ۳ ثانیه بیشتر باشد | متوسط |
-| NFR-04 | سیستم باید قادر به پردازش و ذخیره‌سازی داده‌های حداقل ۵ ساله باشد | بالا |
+| NFR-01 | Latency in sending a control command to equipment must not exceed 2 seconds | High |
+| NFR-02 | The system must be able to manage at least 10,000 devices simultaneously | High |
+| NFR-03 | UI response time must not exceed 3 seconds | Medium |
+| NFR-04 | The system must be able to process and store at least 5 years of data | High |
 
-#### ۳-۲-۲. امنیت (Security)
+#### 3-2-2. Security
 
-| شناسه | الزام | اولویت |
+| ID | Requirement | Priority |
 |-------|-------|--------|
-| NFR-05 | تمامی ارتباطات باید با پروتکل‌های امن (TLS 1.3) رمزگذاری شوند | بالا |
-| NFR-06 | سیستم باید دارای احراز هویت دو مرحله‌ای (2FA) برای دسترسی‌های حساس باشد | بالا |
-| NFR-07 | دسترسی‌ها باید بر اساس نقش (Role-Based Access Control - RBAC) مدیریت شوند | بالا |
-| NFR-08 | لاگ‌های امنیتی باید حداقل به‌مدت ۱ سال نگهداری شوند | بالا |
+| NFR-05 | All communications must be encrypted with secure protocols (TLS 1.3) | High |
+| NFR-06 | The system must have two-factor authentication (2FA) for sensitive access | High |
+| NFR-07 | Access must be managed based on roles (Role-Based Access Control - RBAC) | High |
+| NFR-08 | Security logs must be retained for at least 1 year | High |
 
-#### ۳-۲-۳. قابلیت اطمینان و در دسترس‌پذیری
+#### 3-2-3. Reliability and Availability
 
-| شناسه | الزام | اولویت |
+| ID | Requirement | Priority |
 |-------|-------|--------|
-| NFR-09 | در دسترس‌پذیری سیستم باید حداقل ۹۹.۹٪ (SLA) باشد | بالا |
-| NFR-10 | سیستم باید دارای مکانیزم Failover و پشتیبان‌گیری خودکار باشد | بالا |
-| NFR-11 | سیستم باید در صورت قطع ارتباط اینترنت، قادر به ادامه عملیات با آخرین تنظیمات باشد (حالت Offline) | بالا |
-| NFR-12 | زمان بازیابی (Recovery Time) پس از خرابی نباید از ۱۵ دقیقه تجاوز کند | بالا |
+| NFR-09 | System availability must be at least 99.9% (SLA) | High |
+| NFR-10 | The system must have a Failover mechanism and automatic backup | High |
+| NFR-11 | If the internet connection is lost, the system must be able to continue operation with the latest settings (Offline mode) | High |
+| NFR-12 | Recovery time after failure must not exceed 15 minutes | High |
 
-#### ۳-۲-۴. مقیاس‌پذیری
+#### 3-2-4. Scalability
 
-| شناسه | الزام | اولویت |
+| ID | Requirement | Priority |
 |-------|-------|--------|
-| NFR-13 | سیستم باید قابلیت افزایش ظرفیت تا ۱۰۰,۰۰۰ تجهیزات را داشته باشد | متوسط |
-| NFR-14 | معماری سیستم باید مبتنی بر Cloud-native و Microservices باشد | متوسط |
+| NFR-13 | The system must be able to scale up to 100,000 devices | Medium |
+| NFR-14 | The system architecture must be Cloud-native and Microservices-based | Medium |
 
-#### ۳-۲-۵. قابلیت استفاده (Usability)
+#### 3-2-5. Usability
 
-| شناسه | الزام | اولویت |
+| ID | Requirement | Priority |
 |-------|-------|--------|
-| NFR-15 | اپلیکیشن موبایل و پنل وب باید دارای رابط کاربری ساده و فارسی‌سازی‌شده باشند | بالا |
-| NFR-16 | سیستم باید دارای راهنمای کاربری و آموزش تصویری باشد | متوسط |
-| NFR-17 | تنظیمات پیش‌فرض سیستم باید به‌گونه‌ای باشد که بدون نیاز به پیکربندی تخصصی قابل استفاده باشد | بالا |
+| NFR-15 | The mobile application and web panel must have a simple, localized user interface | High |
+| NFR-16 | The system must have a user guide and visual tutorials | Medium |
+| NFR-17 | The default settings of the system must be such that it can be used without specialized configuration | High |
 
-#### ۳-۲-۶. انطباق با استانداردها
+#### 3-2-6. Standards Compliance
 
-| شناسه | الزام | اولویت |
+| ID | Requirement | Priority |
 |-------|-------|--------|
-| NFR-18 | سیستم باید با مبحث ۱۹ مقررات ملی ساختمان (مدیریت هوشمند سیستم‌های گرمایش، سرمایش و تهویه) مطابقت داشته باشد | بالا |
-| NFR-19 | سیستم باید با استاندارد ASHRAE Guideline 36 برای کنترل کارآمد HVAC همخوانی داشته باشد | متوسط |
-| NFR-20 | سیستم باید با استاندارد ISO 16484 (سیستم‌های اتوماسیون ساختمان) سازگار باشد | متوسط |
+| NFR-18 | The system must comply with Topic 19 of the National Building Regulations (intelligent management of heating, cooling and ventilation systems) | High |
+| NFR-19 | The system must be consistent with the ASHRAE Guideline 36 standard for efficient HVAC control | Medium |
+| NFR-20 | The system must be compatible with the ISO 16484 standard (building automation systems) | Medium |
 
 
-## ۴. داده‌های سنتتیک (Synthetic Data) مورد نیاز سیستم
+## 4. Synthetic Data Required by the System
 
-به منظور آموزش الگوریتم‌های هوش مصنوعی، آزمون سیستم و شبیه‌سازی عملکرد، داده‌های سنتتیک زیر تولید خواهد شد:
+To train AI algorithms, test the system and simulate performance, the following synthetic data will be generated:
 
-### ۴-۱. داده‌های مصرف تجهیزات
+### 4-1. Equipment Consumption Data
 
-**تعداد رکورد: ۱۰۰,۰۰۰ رکورد**
+**Number of records: 100,000 records**
 
-| فیلد | نوع | توضیحات | محدوده مقادیر |
+| Field | Type | Description | Value range |
 |------|------|---------|---------------|
-| device_id | String | شناسه یکتای تجهیز | AC-000001 تا AC-100000 |
-| device_type | Enum | نوع تجهیز | گازی، آبی، اسپیلت، داکت اسپیلت، فن‌کوئل، پکیج، چیلر |
-| timestamp | DateTime | زمان ثبت | ۱۴۰۴/۰۱/۰۱ تا ۱۴۰۴/۱۲/۲۹، هر ۱۵ دقیقه |
-| power_consumption | Float | مصرف لحظه‌ای (وات) | ۱۰۰ تا ۳,۰۰۰ |
-| temperature_in | Float | دمای داخل (سانتی‌گراد) | ۱۵ تا ۴۰ |
-| temperature_out | Float | دمای خارج (سانتی‌گراد) | -۱۰ تا ۵۰ |
-| humidity_in | Float | رطوبت داخل (درصد) | ۲۰ تا ۹۰ |
-| occupancy | Boolean | وضعیت اشغال فضا | true/false |
-| setpoint_temp | Float | دمای تنظیم‌شده | ۱۸ تا ۲۸ |
-| mode | Enum | حالت عملکرد | سرمایش، گرمایش، فن، خودکار |
-| is_peak_hour | Boolean | ساعت پیک یا غیرپیک | true/false |
+| device_id | String | Unique device identifier | AC-000001 to AC-100000 |
+| device_type | Enum | Equipment type | Gas cooler, Water cooler, Split, Duct split, Fan coil, Package, Chiller |
+| timestamp | DateTime | Recording time | 1404/01/01 to 1404/12/29, every 15 minutes |
+| power_consumption | Float | Instantaneous consumption (watts) | 100 to 3,000 |
+| temperature_in | Float | Indoor temperature (Celsius) | 15 to 40 |
+| temperature_out | Float | Outdoor temperature (Celsius) | -10 to 50 |
+| humidity_in | Float | Indoor humidity (percent) | 20 to 90 |
+| occupancy | Boolean | Space occupancy status | true/false |
+| setpoint_temp | Float | Set temperature | 18 to 28 |
+| mode | Enum | Operating mode | Cooling, Heating, Fan, Auto |
+| is_peak_hour | Boolean | Peak or off-peak hour | true/false |
 
-**مشخصات تولید داده:**
-- توزیع نوع تجهیزات: ۴۰٪ کولر گازی، ۳۰٪ کولر آبی، ۱۵٪ اسپیلت، ۱۰٪ داکت اسپیلت، ۵٪ سایر
-- مصرف کولرهای گازی ۴ تا ۶ برابر کولرهای آبی در نظر گرفته شود
-- الگوی مصرف: افزایش تدریجی از خرداد تا مرداد، پیک در ساعات ۱۳ تا ۱۷
+**Data generation specifications:**
+- Equipment type distribution: 40% gas cooler, 30% water cooler, 15% split, 10% duct split, 5% other
+- Gas cooler consumption should be considered 4 to 6 times that of water coolers
+- Consumption pattern: gradual increase from Khordad to Mordad, peak during hours 13 to 17
 
-### ۴-۲. داده‌های آب‌وهوا
+### 4-2. Weather Data
 
-**تعداد رکورد: ۵۰,۰۰۰ رکورد**
+**Number of records: 50,000 records**
 
-| فیلد | نوع | توضیحات |
+| Field | Type | Description |
 |------|------|---------|
-| timestamp | DateTime | زمان (هر ساعت) |
-| city | String | نام شهر (تهران، اهواز، تبریز، اصفهان، شیراز، مشهد، کرج) |
-| temperature | Float | دمای هوا (سانتی‌گراد) |
-| humidity | Float | رطوبت نسبی (درصد) |
-| solar_radiation | Float | تابش خورشید (W/m²) |
-| wind_speed | Float | سرعت باد (m/s) |
+| timestamp | DateTime | Time (hourly) |
+| city | String | City name (Tehran, Ahvaz, Tabriz, Isfahan, Shiraz, Mashhad, Karaj) |
+| temperature | Float | Air temperature (Celsius) |
+| humidity | Float | Relative humidity (percent) |
+| solar_radiation | Float | Solar radiation (W/m²) |
+| wind_speed | Float | Wind speed (m/s) |
 
-### ۴-۳. داده‌های پیک مصرف شبکه
+### 4-3. Grid Peak Consumption Data
 
-**تعداد رکورد: ۱۰,۰۰۰ رکورد**
+**Number of records: 10,000 records**
 
-| فیلد | نوع | توضیحات |
+| Field | Type | Description |
 |------|------|---------|
-| date | Date | تاریخ |
-| peak_start | Time | زمان شروع پیک |
-| peak_end | Time | زمان پایان پیک |
-| peak_load | Float | بار پیک شبکه (مگاوات) |
-| alert_level | Enum | سطح هشدار (سبز، زرد، قرمز) |
+| date | Date | Date |
+| peak_start | Time | Peak start time |
+| peak_end | Time | Peak end time |
+| peak_load | Float | Grid peak load (MW) |
+| alert_level | Enum | Alert level (green, yellow, red) |
 
-### ۴-۴. داده‌های حضور و اشغال
+### 4-4. Presence and Occupancy Data
 
-**تعداد رکورد: ۵۰,۰۰۰ رکورد**
+**Number of records: 50,000 records**
 
-| فیلد | نوع | توضیحات |
+| Field | Type | Description |
 |------|------|---------|
-| space_id | String | شناسه فضا |
-| timestamp | DateTime | زمان |
-| occupancy_count | Integer | تعداد افراد حاضر |
-| occupancy_status | Boolean | اشغال یا خالی |
-| last_motion | DateTime | زمان آخرین حرکت تشخیص‌داده‌شده |
+| space_id | String | Space identifier |
+| timestamp | DateTime | Time |
+| occupancy_count | Integer | Number of people present |
+| occupancy_status | Boolean | Occupied or empty |
+| last_motion | DateTime | Time of last detected motion |
 
-### ۴-۵. داده‌های عملکرد سیستم هوشمند (پس از پیاده‌سازی)
+### 4-5. Intelligent System Performance Data (after implementation)
 
-**تعداد رکورد: ۵۰,۰۰۰ رکورد**
+**Number of records: 50,000 records**
 
-| فیلد | نوع | توضیحات |
+| Field | Type | Description |
 |------|------|---------|
-| device_id | String | شناسه تجهیز |
-| timestamp | DateTime | زمان |
-| control_action | Enum | نوع اقدام کنترلی (تنظیم دما، خاموشی، کاهش توان، ذخیره‌سازی) |
-| before_power | Float | مصرف قبل از اقدام (وات) |
-| after_power | Float | مصرف بعد از اقدام (وات) |
-| saving_percent | Float | درصد صرفه‌جویی |
-| triggered_by | Enum | عامل اقدام (خودکار، کاربر، شبکه برق) |
+| device_id | String | Device identifier |
+| timestamp | DateTime | Time |
+| control_action | Enum | Type of control action (temperature adjustment, shutdown, power reduction, storage) |
+| before_power | Float | Consumption before the action (watts) |
+| after_power | Float | Consumption after the action (watts) |
+| saving_percent | Float | Savings percentage |
+| triggered_by | Enum | Trigger of the action (automatic, user, power grid) |
 
 
-## ۵. معماری سیستم (پیشنهادی)
+## 5. System Architecture (Proposed)
 
-### ۵-۱. لایه‌های معماری
+### 5-1. Architecture Layers
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    لایه نمایش (Presentation)                │
+│                    Presentation Layer                       │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
-│  │ اپلیکیشن موبایل│  │  پنل وب     │  │  API عمومی   │      │
+│  │ Mobile app   │  │  Web panel  │  │  Public API  │      │
 │  └──────────────┘  └──────────────┘  └──────────────┘      │
 ├─────────────────────────────────────────────────────────────┤
-│                    لایه منطق کسب‌وکار (Business Logic)      │
+│                    Business Logic Layer                     │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
-│  │ موتور کنترل  │  │ موتور تحلیل  │  │ موتور تصمیم‌گیری│    │
-│  │ هوشمند       │  │ داده‌ها      │  │ AI/ML        │      │
+│  │ Intelligent  │  │ Data         │  │ AI/ML decision│    │
+│  │ control engine│ │ analytics    │  │ engine       │      │
 │  └──────────────┘  └──────────────┘  └──────────────┘      │
 ├─────────────────────────────────────────────────────────────┤
-│                    لایه داده (Data)                         │
+│                    Data Layer                               │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
-│  │ پایگاه داده  │  │ کش (Redis)   │  │ دیتا Lake    │      │
+│  │ Database     │  │ Cache (Redis)│  │ Data Lake    │      │
 │  │ (PostgreSQL) │  │              │  │              │      │
 │  └──────────────┘  └──────────────┘  └──────────────┘      │
 ├─────────────────────────────────────────────────────────────┤
-│                    لایه ارتباطات (Connectivity)             │
+│                    Connectivity Layer                       │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
-│  │ Gateway IoT  │  │ MQTT Broker  │  │ API شبکه برق │      │
+│  │ IoT Gateway  │  │ MQTT Broker  │  │ Grid API     │      │
 │  └──────────────┘  └──────────────┘  └──────────────┘      │
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### ۵-۲. اجزای اصلی سیستم
+### 5-2. Main System Components
 
-1. **Gateway IoT**: واسط ارتباطی بین تجهیزات تهویه مطبوع و سرور مرکزی
-2. **موتور کنترل هوشمند**: هسته اصلی سیستم برای اعمال کنترل‌های بهینه
-3. **موتور تحلیل داده‌ها**: پردازش و تحلیل داده‌های جمع‌آوری‌شده
-4. **موتور تصمیم‌گیری AI/ML**: الگوریتم‌های یادگیری ماشین برای پیش‌بینی و بهینه‌سازی
-5. **سیستم مدیریت مجوزها**: مدیریت اخذ و اعمال مجوزهای کنترلی از ارگان متولی
+1. **IoT Gateway**: Communication interface between HVAC equipment and the central server
+2. **Intelligent control engine**: The core of the system for applying optimal controls
+3. **Data analytics engine**: Processing and analyzing the collected data
+4. **AI/ML decision engine**: Machine learning algorithms for forecasting and optimization
+5. **Permit management system**: Managing the acquisition and application of control permits from the responsible authority
 
 
-## ۶. الزامات یکپارچه‌سازی
+## 6. Integration Requirements
 
-### ۶-۱. یکپارچه‌سازی با ارگان متولی (وزارت نیرو)
+### 6-1. Integration with the Responsible Authority (Ministry of Energy)
 
-| شناسه | الزام |
+| ID | Requirement |
 |-------|-------|
-| INT-01 | سیستم باید از طریق API ایمن به سامانه‌های وزارت نیرو متصل شود |
-| INT-02 | سیستم باید قادر به دریافت و پردازش فرمان‌های Demand Response از شبکه باشد |
-| INT-03 | سیستم باید گزارش‌های دوره‌ای مصرف و صرفه‌جویی را به وزارت نیرو ارسال کند |
+| INT-01 | The system must connect to the Ministry of Energy systems through a secure API |
+| INT-02 | The system must be able to receive and process Demand Response commands from the grid |
+| INT-03 | The system must send periodic consumption and savings reports to the Ministry of Energy |
 
-### ۶-۲. یکپارچه‌سازی با تجهیزات
+### 6-2. Integration with Equipment
 
-| شناسه | الزام |
+| ID | Requirement |
 |-------|-------|
-| INT-04 | سیستم باید از پروتکل‌های MQTT، Modbus و BACnet پشتیبانی کند |
-| INT-05 | سیستم باید قابلیت اتصال به تجهیزات با واسط‌های سخت‌افزاری مختلف را داشته باشد |
-| INT-06 | سیستم باید از انواع کولرهای گازی، آبی، اسپیلت، داکت اسپیلت، فن‌کوئل و چیلر پشتیبانی کند |
+| INT-04 | The system must support MQTT, Modbus and BACnet protocols |
+| INT-05 | The system must be able to connect to equipment with different hardware interfaces |
+| INT-06 | The system must support gas coolers, water coolers, splits, duct splits, fan coils and chillers |
 
 
-## ۷. الزامات آزمون و اعتبارسنجی
+## 7. Testing and Validation Requirements
 
-### ۷-۱. آزمون عملکرد
+### 7-1. Performance Testing
 
-| شناسه | الزام |
+| ID | Requirement |
 |-------|-------|
-| TEST-01 | سیستم باید در محیط پایلوت با حداقل ۱۰۰ تجهیزات به‌مدت ۳ ماه آزمون شود |
-| TEST-02 | کاهش مصرف برق باید حداقل ۱۰٪ در آزمون پایلوت تأیید شود |
-| TEST-03 | سناریوهای پیک مصرف باید با داده‌های شبیه‌سازی‌شده آزمون شوند |
+| TEST-01 | The system must be tested in a pilot environment with at least 100 devices for 3 months |
+| TEST-02 | The electricity consumption reduction must be confirmed at at least 10% in the pilot test |
+| TEST-03 | Peak consumption scenarios must be tested with simulated data |
 
-### ۷-۲. آزمون امنیت
+### 7-2. Security Testing
 
-| شناسه | الزام |
+| ID | Requirement |
 |-------|-------|
-| TEST-04 | آزمون نفوذ (Penetration Test) باید توسط تیم مستقل انجام شود |
-| TEST-05 | تمامی آسیب‌پذیری‌های بحرانی باید قبل از استقرار برطرف شوند |
+| TEST-04 | A penetration test must be performed by an independent team |
+| TEST-05 | All critical vulnerabilities must be fixed before deployment |
 
-### ۷-۳. معیارهای پذیرش (Acceptance Criteria)
+### 7-3. Acceptance Criteria
 
-| شناسه | معیار |
+| ID | Criterion |
 |-------|-------|
-| AC-01 | کاهش حداقل ۱۰٪ مصرف برق تجهیزات تهویه مطبوع در دوره آزمون |
-| AC-02 | کاهش حداقل ۱۵٪ مصرف در ساعات پیک |
-| AC-03 | رضایت حداقل ۸۰٪ کاربران از عملکرد سیستم |
-| AC-04 | عدم تأثیر منفی بر آسایش حرارتی کاربران (دمای داخل در محدوده ۲۲-۲۴ درجه) |
-| AC-05 | دریافت تأییدیه از ارگان متولی برای اخذ مجوز کنترل برق |
+| AC-01 | At least a 10% reduction in HVAC equipment electricity consumption during the test period |
+| AC-02 | At least a 15% reduction in consumption during peak hours |
+| AC-03 | At least 80% of users satisfied with the system's performance |
+| AC-04 | No negative impact on users' thermal comfort (indoor temperature within 22-24 degrees) |
+| AC-05 | Obtaining approval from the responsible authority for the electricity control permit |
 
 
-## ۸. برنامه پیاده‌سازی (پیشنهادی)
+## 8. Implementation Plan (Proposed)
 
-| فاز | مدت | فعالیت‌ها |
+| Phase | Duration | Activities |
 |-----|-----|-----------|
-| فاز ۱ | ۳ ماه | تحلیل نیازمندی‌ها، طراحی معماری، تولید داده‌های سنتتیک |
-| فاز ۲ | ۴ ماه | توسعه هسته اصلی سیستم، پیاده‌سازی موتور کنترل هوشمند |
-| فاز ۳ | ۳ ماه | توسعه اپلیکیشن موبایل و پنل وب، یکپارچه‌سازی |
-| فاز ۴ | ۲ ماه | آزمون پایلوت با ۱۰۰ تجهیزات، جمع‌آوری داده‌های عملکردی |
-| فاز ۵ | ۲ ماه | بهینه‌سازی، اخذ مجوز از ارگان متولی، استقرار |
-| فاز ۶ | ادامه‌دار | پایش، نگهداری و بهبود مستمر |
+| Phase 1 | 3 months | Requirements analysis, architecture design, synthetic data generation |
+| Phase 2 | 4 months | Development of the system core, implementation of the intelligent control engine |
+| Phase 3 | 3 months | Development of the mobile application and web panel, integration |
+| Phase 4 | 2 months | Pilot testing with 100 devices, collection of performance data |
+| Phase 5 | 2 months | Optimization, obtaining permits from the responsible authority, deployment |
+| Phase 6 | Ongoing | Monitoring, maintenance and continuous improvement |
 
 
-## ۹. پیوست‌ها
+## 9. Appendices
 
-### پیوست ۱: داده‌های مرجع
+### Appendix 1: Reference Data
 
-| پارامتر | مقدار | منبع |
+| Parameter | Value | Source |
 |---------|-------|------|
-| سهم تهویه مطبوع از مصرف برق کشور | ۴۰٪ (۳۰,۰۰۰ مگاوات) |  |
-| ظرفیت نیروگاه دماوند | ۲,۸۶۸ مگاوات |  |
-| سهم نیروگاه دماوند از برق کشور | ۵٪ |  |
-| افزایش مصرف کولر گازی نسبت به آبی | ۴ تا ۶ برابر |  |
-| کاهش هدف مصرف برق | ۱۰٪ (۳,۰۰۰ مگاوات) | هدف پروژه |
-| محدوده دمای مطلوب | ۲۲-۲۴ درجه سانتی‌گراد |  |
-| صرفه‌جویی قابل‌حصول با ASHRAE G36 | تا ۴۵٪ |  |
+| Share of HVAC in the country's electricity consumption | 40% (30,000 MW) |  |
+| Damavand power plant capacity | 2,868 MW |  |
+| Damavand power plant share of the country's electricity | 5% |  |
+| Increase in gas cooler consumption relative to water cooler | 4 to 6 times |  |
+| Target electricity consumption reduction | 10% (3,000 MW) | Project goal |
+| Desired temperature range | 22-24 degrees Celsius |  |
+| Achievable savings with ASHRAE G36 | Up to 45% |  |
 
-### پیوست ۲: استانداردهای مرجع
+### Appendix 2: Reference Standards
 
 - ASHRAE Guideline 36: High-Performance Sequences of Operation for HVAC Systems
 - ISO 16484: Building Automation and Control Systems (BACS)
-- مبحث ۱۹ مقررات ملی ساختمان (ایران) - مدیریت هوشمند تاسیسات ساختمان
+- Topic 19 of the National Building Regulations (Iran) - Intelligent management of building facilities
 - BACnet (ISO 16484-5): Data Communication Protocol for Building Automation
 
 
-## ۱۰. جمع‌بندی
+## 10. Summary
 
-سیستم هوشمند کنترل و بهینه‌سازی مصرف برق تجهیزات تهویه مطبوع با هدف کاهش ۱۰ درصدی مصرف برق این تجهیزات (معادل ۳,۰۰۰ مگاوات) طراحی می‌شود. با توجه به اینکه ۴۰ درصد از برق تولیدی کشور (۳۰,۰۰۰ مگاوات) در بخش تهویه مطبوع مصرف می‌شود و بزرگترین نیروگاه کشور تنها ۵ درصد از برق را تولید می‌کند، این سیستم می‌تواند تأثیر قابل‌توجهی در کاهش ناترازی انرژی کشور داشته باشد.
+The intelligent system for control and optimization of electricity consumption of HVAC equipment is designed with the goal of reducing the electricity consumption of this equipment by 10 percent (equivalent to 3,000 MW). Given that 40 percent of the country's generated electricity (30,000 MW) is consumed in the HVAC sector and the country's largest power plant produces only 5 percent of the electricity, this system can have a significant impact on reducing the country's energy imbalance.
 
-سیستم با بهره‌گیری از فناوری‌های IoT، هوش مصنوعی و کنترل هوشمند، ضمن حفظ آسایش حرارتی کاربران، مصرف برق را در ساعات عادی و پیک بهینه‌سازی می‌کند. اخذ مجوز از ارگان متولی (وزارت نیرو) برای اعمال کنترل مستقیم بر تجهیزات، بخش کلیدی این سیستم محسوب می‌شود که امکان مدیریت متمرکز و پاسخگویی به تقاضای شبکه را فراهم می‌آورد.
+Using IoT, artificial intelligence and intelligent control technologies, the system optimizes electricity consumption during normal and peak hours while maintaining users' thermal comfort. Obtaining permission from the responsible authority (Ministry of Energy) to apply direct control to equipment is a key part of this system, enabling centralized management and response to grid demand.
 import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
 import random
 import os
 
-# تنظیم دانه تصادفی برای تکرارپذیری
+# Set random seed for reproducibility
 np.random.seed(42)
 random.seed(42)
 
-# -------------------- ۱. تولید داده‌های مصرف تجهیزات (۱۰۰,۰۰۰ رکورد) --------------------
+# -------------------- 1. Generate equipment consumption data (100,000 records) --------------------
 def generate_device_consumption(n=100000):
-    device_types = ['گازی', 'آبی', 'اسپیلت', 'داکت اسپیلت', 'سایر']
-    # توزیع بر اساس SRS: 40% گازی، 30% آبی، 15% اسپیلت، 10% داکت اسپیلت، 5% سایر
+    device_types = ['Gas cooler', 'Water cooler', 'Split', 'Duct split', 'Other']
+    # Distribution based on the SRS: 40% gas cooler, 30% water cooler, 15% split, 10% duct split, 5% other
     weights = [0.4, 0.3, 0.15, 0.1, 0.05]
     
-    # تولید تایم‌استمپ‌ها (از ابتدای سال ۱۴۰۴ شمسی معادل ۲۰ مارس ۲۰۲۵)
+    # Generate timestamps (from the start of 1404 Solar Hijri, equivalent to 20 March 2025)
     start_date = datetime(2025, 3, 20, 0, 0, 0)
     end_date = datetime(2026, 3, 20, 23, 45, 0)
     timestamps = pd.date_range(start=start_date, end=end_date, periods=n)
     
-    # انتخاب تصادفی نوع تجهیزات
+    # Randomly select the equipment type
     chosen_types = np.random.choice(device_types, size=n, p=weights)
     
     data = {
         'device_id': [f"AC-{str(i).zfill(6)}" for i in range(1, n+1)],
         'device_type': chosen_types,
         'timestamp': timestamps,
-        'temperature_in': np.random.uniform(20, 35, n),  # دمای داخل
-        'temperature_out': np.random.uniform(15, 48, n), # دمای خارج
+        'temperature_in': np.random.uniform(20, 35, n),  # indoor temperature
+        'temperature_out': np.random.uniform(15, 48, n), # outdoor temperature
         'humidity_in': np.random.uniform(25, 85, n),
-        'occupancy': np.random.choice([True, False], size=n, p=[0.7, 0.3]), # 70% اشغال
+        'occupancy': np.random.choice([True, False], size=n, p=[0.7, 0.3]), # 70% occupancy
         'setpoint_temp': np.random.uniform(18, 28, n),
-        'mode': np.random.choice(['سرمایش', 'گرمایش', 'خودکار'], size=n, p=[0.6, 0.2, 0.2])
+        'mode': np.random.choice(['Cooling', 'Heating', 'Auto'], size=n, p=[0.6, 0.2, 0.2])
     }
     
     df = pd.DataFrame(data)
     
-    # محاسبه مصرف برق بر اساس نوع تجهیزات و ساعت پیک
+    # Calculate electricity consumption based on equipment type and peak hour
     power_list = []
     for idx, row in df.iterrows():
         base_power = 0
-        # توان پایه بر اساس نوع (گازی پرمصرف‌تر، آبی کم‌مصرف)
-        if row['device_type'] == 'گازی':
+        # Base power by type (gas cooler higher consumption, water cooler low consumption)
+        if row['device_type'] == 'Gas cooler':
             base_power = np.random.uniform(1800, 3200)
-        elif row['device_type'] == 'آبی':
+        elif row['device_type'] == 'Water cooler':
             base_power = np.random.uniform(400, 850)
-        elif row['device_type'] == 'اسپیلت':
+        elif row['device_type'] == 'Split':
             base_power = np.random.uniform(900, 2000)
-        elif row['device_type'] == 'داکت اسپیلت':
+        elif row['device_type'] == 'Duct split':
             base_power = np.random.uniform(1500, 2800)
         else:
             base_power = np.random.uniform(500, 1500)
         
-        # تشخیص ساعت پیک (۱۳ تا ۱۷)
+        # Detect peak hour (13 to 17)
         hour = row['timestamp'].hour
         is_peak = 13 <= hour < 17
         
-        # اگر پیک بود و دستگاه روشن بود، مصرف کمی بالا می‌رود (کمپرسور فشار می‌خورد)
+        # If it is peak and the device is on, consumption rises slightly (compressor under pressure)
         if is_peak and row['occupancy']:
             base_power *= np.random.uniform(1.05, 1.15)
         
-        # اگر فضا خالی باشد، مصرف پایین می‌آید (سیستم هوشمند باید این را مدیریت کند)
+        # If the space is empty, consumption decreases (the intelligent system should manage this)
         if not row['occupancy']:
             base_power *= np.random.uniform(0.4, 0.7)
             
@@ -476,9 +476,9 @@ def generate_device_consumption(n=100000):
     
     return df
 
-# -------------------- ۲. تولید داده‌های آب‌وهوا (۵۰,۰۰۰ رکورد) --------------------
+# -------------------- 2. Generate weather data (50,000 records) --------------------
 def generate_weather_data(n=50000):
-    cities = ['تهران', 'اهواز', 'تبریز', 'اصفهان', 'شیراز', 'مشهد', 'کرج']
+    cities = ['Tehran', 'Ahvaz', 'Tabriz', 'Isfahan', 'Shiraz', 'Mashhad', 'Karaj']
     start_date = datetime(2025, 3, 20, 0, 0, 0)
     end_date = datetime(2026, 3, 20, 23, 0, 0)
     timestamps = pd.date_range(start=start_date, end=end_date, periods=n)
@@ -486,36 +486,36 @@ def generate_weather_data(n=50000):
     data = {
         'timestamp': timestamps,
         'city': np.random.choice(cities, size=n),
-        'temperature': np.random.uniform(-5, 48, n), # بازه کلی
+        'temperature': np.random.uniform(-5, 48, n), # overall range
         'humidity': np.random.uniform(10, 90, n),
         'solar_radiation': np.random.uniform(100, 950, n),
         'wind_speed': np.random.uniform(0, 12, n)
     }
     df = pd.DataFrame(data)
     
-    # اعمال منطق فصلی: دمای شهر اهواز در تابستان بالاتر و تبریز پایین‌تر
-    # ماه‌های گرم (خرداد تا شهریور - ژوئن تا سپتامبر)
+    # Apply seasonal logic: Ahvaz temperature is higher in summer and Tabriz is lower
+    # Warm months (Khordad to Shahrivar - June to September)
     summer_months = [6, 7, 8, 9]
-    # ماه‌های سرد (آذر تا اسفند - دسامبر تا مارس)
+    # Cold months (Azar to Esfand - December to March)
     winter_months = [12, 1, 2, 3]
     
     for idx, row in df.iterrows():
         month = row['timestamp'].month
-        if row['city'] == 'اهواز' and month in summer_months:
+        if row['city'] == 'Ahvaz' and month in summer_months:
             df.at[idx, 'temperature'] = np.random.uniform(40, 52)
-        elif row['city'] == 'تبریز' and month in winter_months:
+        elif row['city'] == 'Tabriz' and month in winter_months:
             df.at[idx, 'temperature'] = np.random.uniform(-15, 2)
         elif month in summer_months:
             df.at[idx, 'temperature'] = np.random.uniform(25, 40)
         elif month in winter_months:
             df.at[idx, 'temperature'] = np.random.uniform(-5, 10)
             
-    # گرد کردن مقادیر
+    # Round the values
     df['temperature'] = df['temperature'].round(1)
     df['humidity'] = df['humidity'].round(1)
     return df
 
-# -------------------- ۳. تولید داده‌های پیک مصرف شبکه (۱۰,۰۰۰ رکورد) --------------------
+# -------------------- 3. Generate grid peak consumption data (10,000 records) --------------------
 def generate_peak_data(n=10000):
     start_date = datetime(2025, 3, 20)
     end_date = datetime(2026, 3, 20)
@@ -525,15 +525,15 @@ def generate_peak_data(n=10000):
         'date': dates,
         'peak_start': [f"{random.randint(12, 14)}:00" for _ in range(n)],
         'peak_end': [f"{random.randint(16, 19)}:00" for _ in range(n)],
-        'peak_load': np.random.uniform(25000, 35000, n),  # بار پیک کشور (مگاوات)
-        'alert_level': np.random.choice(['سبز', 'زرد', 'قرمز'], size=n, p=[0.6, 0.3, 0.1])
+        'peak_load': np.random.uniform(25000, 35000, n),  # country peak load (MW)
+        'alert_level': np.random.choice(['Green', 'Yellow', 'Red'], size=n, p=[0.6, 0.3, 0.1])
     }
     df = pd.DataFrame(data)
     df['peak_load'] = df['peak_load'].round(1)
-    # اطمینان از اینکه شروع پیک قبل از پایان پیک است
+    # Ensure the peak start is before the peak end
     return df
 
-# -------------------- ۴. تولید داده‌های حضور و اشغال (۵۰,۰۰۰ رکورد) --------------------
+# -------------------- 4. Generate presence and occupancy data (50,000 records) --------------------
 def generate_occupancy_data(n=50000):
     start_date = datetime(2025, 3, 20, 0, 0, 0)
     end_date = datetime(2026, 3, 20, 23, 59, 0)
@@ -542,35 +542,35 @@ def generate_occupancy_data(n=50000):
     data = {
         'space_id': [f"SP-{str(i).zfill(5)}" for i in range(1, n+1)],
         'timestamp': timestamps,
-        'occupancy_count': np.random.poisson(lam=3, size=n),  # توزیع پواسون برای تعداد افراد
+        'occupancy_count': np.random.poisson(lam=3, size=n),  # Poisson distribution for the number of people
         'last_motion': [start_date + timedelta(minutes=random.randint(0, 60)) for _ in range(n)]
     }
     df = pd.DataFrame(data)
     
-    # تعیین وضعیت اشغال: اگر تعداد افراد > 0 باشد، اشغال = True
+    # Determine occupancy status: if the number of people > 0, occupancy = True
     df['occupancy_status'] = df['occupancy_count'] > 0
     
-    # اصلاح بر اساس زمان: شب‌ها (۲۲ تا ۶) جمعیت کم‌تر است
+    # Adjust by time: at night (22 to 6) occupancy is lower
     for idx, row in df.iterrows():
         hour = row['timestamp'].hour
         if 22 <= hour or hour < 6:
             df.at[idx, 'occupancy_count'] = np.random.poisson(lam=0.5)
             df.at[idx, 'occupancy_status'] = df.at[idx, 'occupancy_count'] > 0
     
-    # تبدیل datetime به رشته برای last_motion
+    # Convert datetime to string for last_motion
     df['last_motion'] = df['last_motion'].apply(lambda x: x.strftime('%Y-%m-%d %H:%M:%S'))
     return df
 
-# -------------------- ۵. تولید داده‌های عملکرد سیستم هوشمند (۵۰,۰۰۰ رکورد) --------------------
+# -------------------- 5. Generate intelligent system performance data (50,000 records) --------------------
 def generate_system_performance(n=50000):
-    control_actions = ['تنظیم دما', 'خاموشی', 'کاهش توان', 'ذخیره‌سازی']
-    triggers = ['خودکار', 'کاربر', 'شبکه برق']
+    control_actions = ['Temperature adjustment', 'Shutdown', 'Power reduction', 'Storage']
+    triggers = ['Automatic', 'User', 'Power grid']
     
     start_date = datetime(2025, 3, 20, 0, 0, 0)
     end_date = datetime(2026, 3, 20, 23, 45, 0)
     timestamps = pd.date_range(start=start_date, end=end_date, periods=n)
     
-    device_ids = [f"AC-{str(i).zfill(6)}" for i in range(1, 1001)]  # ۱۰۰۰ دستگاه نمونه
+    device_ids = [f"AC-{str(i).zfill(6)}" for i in range(1, 1001)]  # 1000 sample devices
     
     data = {
         'device_id': np.random.choice(device_ids, size=n),
@@ -581,17 +581,17 @@ def generate_system_performance(n=50000):
     }
     df = pd.DataFrame(data)
     
-    # محاسبه مصرف بعد از اقدام (کاهش حداقل ۱۰٪ تا ۲۵٪)
+    # Calculate consumption after the action (at least 10% to 25% reduction)
     after_power_list = []
     saving_list = []
     for idx, row in df.iterrows():
-        if row['control_action'] == 'خاموشی':
+        if row['control_action'] == 'Shutdown':
             saving_percent = np.random.uniform(90, 100)
-        elif row['control_action'] == 'کاهش توان':
+        elif row['control_action'] == 'Power reduction':
             saving_percent = np.random.uniform(20, 40)
-        elif row['control_action'] == 'تنظیم دما':
+        elif row['control_action'] == 'Temperature adjustment':
             saving_percent = np.random.uniform(10, 20)
-        else:  # ذخیره‌سازی
+        else:  # Storage
             saving_percent = np.random.uniform(5, 15)
             
         after_power = row['before_power'] * (1 - saving_percent / 100)
@@ -601,41 +601,41 @@ def generate_system_performance(n=50000):
     df['after_power'] = after_power_list
     df['saving_percent'] = saving_list
     
-    # اطمینان از میانگین صرفه‌جویی بالای ۱۰٪ (هدف پروژه)
+    # Ensure the average savings are above 10% (project goal)
     return df
 
-# -------------------- ذخیره‌سازی فایل‌های CSV --------------------
+# -------------------- Saving the CSV files --------------------
 def save_dataframes():
-    # اطمینان از وجود پوشه output
+    # Ensure the output folder exists
     os.makedirs('synthetic_data', exist_ok=True)
     
-    print("در حال تولید داده‌های مصرف تجهیزات (۱۰۰,۰۰۰ رکورد)...")
+    print("Generating equipment consumption data (100,000 records)...")
     df1 = generate_device_consumption(100000)
     df1.to_csv('synthetic_data/device_consumption.csv', index=False, encoding='utf-8-sig')
-    print(f"✓ ذخیره شد: synthetic_data/device_consumption.csv ({len(df1):,} رکورد)")
+    print(f"✓ Saved: synthetic_data/device_consumption.csv ({len(df1):,} records)")
     
-    print("در حال تولید داده‌های آب‌وهوا (۵۰,۰۰۰ رکورد)...")
+    print("Generating weather data (50,000 records)...")
     df2 = generate_weather_data(50000)
     df2.to_csv('synthetic_data/weather_data.csv', index=False, encoding='utf-8-sig')
-    print(f"✓ ذخیره شد: synthetic_data/weather_data.csv ({len(df2):,} رکورد)")
+    print(f"✓ Saved: synthetic_data/weather_data.csv ({len(df2):,} records)")
     
-    print("در حال تولید داده‌های پیک شبکه (۱۰,۰۰۰ رکورد)...")
+    print("Generating grid peak data (10,000 records)...")
     df3 = generate_peak_data(10000)
     df3.to_csv('synthetic_data/peak_network_data.csv', index=False, encoding='utf-8-sig')
-    print(f"✓ ذخیره شد: synthetic_data/peak_network_data.csv ({len(df3):,} رکورد)")
+    print(f"✓ Saved: synthetic_data/peak_network_data.csv ({len(df3):,} records)")
     
-    print("در حال تولید داده‌های حضور و اشغال (۵۰,۰۰۰ رکورد)...")
+    print("Generating presence and occupancy data (50,000 records)...")
     df4 = generate_occupancy_data(50000)
     df4.to_csv('synthetic_data/occupancy_data.csv', index=False, encoding='utf-8-sig')
-    print(f"✓ ذخیره شد: synthetic_data/occupancy_data.csv ({len(df4):,} رکورد)")
+    print(f"✓ Saved: synthetic_data/occupancy_data.csv ({len(df4):,} records)")
     
-    print("در حال تولید داده‌های عملکرد سیستم هوشمند (۵۰,۰۰۰ رکورد)...")
+    print("Generating intelligent system performance data (50,000 records)...")
     df5 = generate_system_performance(50000)
     df5.to_csv('synthetic_data/system_performance.csv', index=False, encoding='utf-8-sig')
-    print(f"✓ ذخیره شد: synthetic_data/system_performance.csv ({len(df5):,} رکورد)")
+    print(f"✓ Saved: synthetic_data/system_performance.csv ({len(df5):,} records)")
     
-    print("\n✅ تمامی داده‌های سنتتیک با موفقیت تولید و در پوشه 'synthetic_data' ذخیره شدند.")
+    print("\n✅ All synthetic data generated successfully and saved to the 'synthetic_data' folder.")
 
-# اجرای تابع اصلی
+# Run the main function
 if __name__ == "__main__":
     save_dataframes()
