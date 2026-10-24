@@ -639,3 +639,9 @@ def save_dataframes():
 # Run the main function
 if __name__ == "__main__":
     save_dataframes()
+
+---
+
+## Implementation status (TRL 4 scaffold)
+
+Branch `trl4-scaffold` adds `src/hvac_opt/` (setpoint controller, demand response with audit log, savings, RC thermal model, closed-loop simulation), `tests/` (8 tests), CI and [`docs/TRL.md`](docs/TRL.md) with the evidence and the limits. Run: `pip install -e ".[dev]" && pytest`.
