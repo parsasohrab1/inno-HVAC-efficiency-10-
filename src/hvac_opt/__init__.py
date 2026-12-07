@@ -1,2 +1,6 @@
-"""HVAC electricity optimisation - TRL 4 components (setpoint schedule, peak shifting, occupancy control, savings, demand response); synthetic only."""
-__version__ = "0.1.0"
+"""HVAC electricity optimisation.
+
+TRL 5: Fornes public-building meter validation (schedule/standby bounds).
+TRL 4: synthetic setpoint / DR / RC simulation components.
+"""
+__version__ = "0.2.0"

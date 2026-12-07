@@ -1,26 +1,35 @@
 # TRL assessment (evidence-based)
 
-**Level reached: TRL 4 for the individual components, on a SYNTHETIC single-zone model only.** TRL 5 is not claimed.
+**Level reached: TRL 5** for schedule/standby analysis and daily baselines validated on **public building HVAC meter data** in a relevant environment (Fornes town hall and nursery, Spain). Synthetic closed-loop controller components remain at TRL 4.
 
-`pytest` (CI on every push) runs 8 tests:
+## Evidence for TRL 5
 
-| Component | Module | Validated against |
+| Component | Module / artefact | Validated against |
 |---|---|---|
-| Setpoint control: comfort band, peak-hour offset (FR-07), setback after a configurable empty delay (FR-12/14), pre-start recovery | `controller.py` | rule tests; comfort 22-24 C kept while occupied before the peak window |
-| Demand response with authorisation, audit log and user priority (FR-25..FR-28) | `demand_response.py` | event sequence incl. rejection without authorisation and ignoring commands under user override |
-| Energy and savings accounting (FR-15, FR-19) | `savings.py` | arithmetic |
-| Single-zone RC model and closed-loop day simulation | `thermal.py`, `simulate.py` | in simulation the controller uses 24 % less electricity than a fixed 23.5 C setpoint (illustrative zone parameters) |
+| Standby share & schedule upper bounds | `fornes_validation.schedule_bounds` on shipped 5-min power | Recomputed metrics match manuscript goldens within 0.6 pp / 0.6 kWh (`tests/test_fornes_trl5.py`) |
+| Building-level energy | Town hall 176 d / 253.0 kWh; Nursery 211 d / 345.1 kWh | Zenodo WeForming Demo 5 meters (CC-BY-4.0) |
+| Opening-window sensitivity | Windows 07–15 / 07–18 / 07–22 | All-off outside 07–15: 45.4 % / 41.0 %; outside 07–22: 13.3 % / 10.3 % |
+| Standby-only cut outside 07–15 | Same | 4.8 % / 1.7 % (standby alone is small) |
+| Daily baseline skill | `results.json` forecast block | Last-week persistence beats ridge and random forest MAE in both buildings |
+| Reproducible script | `scripts/run_fornes_trl5.py` | Writes `docs/fornes_trl5_summary.json` |
 
-## Findings during validation
-- The first controller version used night setback **without recovery** and the room was 27.6 C at the start of occupancy (comfort violated); an optimal-start window (`recovery_lead_h`) fixed it and is covered by a test.
-- In this model the controller does **not lower the peak** electric demand (both cases reach the plant capacity right after the peak window); the test only checks that it is not higher.
-- The 24 % saving is a property of the toy model, not an estimate for real buildings.
+Data provenance: `data/fornes/README.md`, Zenodo DOIs 10.5281/zenodo.23099351 and 10.5281/zenodo.23099489, NASA POWER temperature.
 
-## Not done (and why)
-- **No real building data** (sensors, meters, BMS), so no claim about real savings (TRL 5 needs a pilot building).
-- No protocol layer (MQTT/Modbus/BACnet), mobile/web apps, load forecasting for peak shifting (FR-10), storage (FR-09), multi-building control, 2FA/RBAC, or scale tests (NFR-02: 10,000 devices; NFR-01 latency).
+`pytest` covers synthetic controller/DR/savings tests **and** Fornes TRL 5 tests.
 
-## Next steps toward TRL 5
-1. Pilot in one building: meter and sensor data for 1-2 months, a baseline period and a control period (or A/B zones).
-2. Calibrate the thermal model on that data and re-estimate savings with confidence intervals.
-3. Add the protocol layer and measure command latency.
+## Findings
+
+- Schedule-based savings claims for small public buildings depend on true opening hours; the dataset does not record occupancy, so windows are assumed.
+- Standby below 20 W is only a few percent of energy; large upper bounds appear only under short occupancy windows.
+- Trained daily models do not beat last-week persistence here; useful for honest M&V expectations.
+- **No control action was applied** — no realised HVAC saving is claimed.
+
+## Still TRL 4 (synthetic)
+
+Setpoint controller, demand-response authorisation, RC thermal day simulation (`controller.py`, `demand_response.py`, `thermal.py`, `simulate.py`) remain laboratory/synthetic.
+
+## Gaps toward TRL 6
+
+1. Closed-loop pilot with recorded opening hours / occupancy and actuator write-back (BMS or smart switches).
+2. Baseline vs control periods (or A/B zones) with comfort constraints measured.
+3. Protocol layer (MQTT/Modbus/BACnet) and multi-building scale tests.

@@ -1,7 +1,7 @@
 [project]
 name = "hvac-opt"
 version = "0.1.0"
-description = "HVAC electricity optimisation - TRL 4 components"
+description = "HVAC electricity optimisation - TRL 5 Fornes meter validation + TRL 4 synthetic control"
 requires-python = ">=3.10"
 dependencies = ["numpy", "pandas"]
 
