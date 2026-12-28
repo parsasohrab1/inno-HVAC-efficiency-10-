@@ -1,0 +1,122 @@
+{
+  "source": "articles-products-dev/hvac-opening-hours/results/daily_kwh.csv (derived from Zenodo 23099351/23099489 measured meters; CC BY 4.0)",
+  "sha256": "bc2901b4195277e7d134ee881ddc087c4f70302b71920cf70732b830c80c5365",
+  "protocol": {
+    "train": "2025-06 through 2025-08",
+    "validation": "2025-09 through 2025-10",
+    "test": "2025-11 through 2025-12",
+    "features": [
+      "lag1",
+      "lag7",
+      "mean7",
+      "dow_sin",
+      "dow_cos"
+    ],
+    "no_future_weather": true,
+    "missing_days": "no interpolation"
+  },
+  "sklearn": "1.8.0",
+  "buildings": {
+    "Town hall": {
+      "n_train": 64,
+      "n_validation": 42,
+      "n_test": 17,
+      "selected_on_validation": "lag1",
+      "validation_metrics": {
+        "lag1": {
+          "mae_kwh": 0.06253240376984126,
+          "rmse_kwh": 0.15269437434405683
+        },
+        "lag7": {
+          "mae_kwh": 0.1054370476190476,
+          "rmse_kwh": 0.23989177144457638
+        },
+        "mean7": {
+          "mae_kwh": 0.07657229313114133,
+          "rmse_kwh": 0.13883379283803707
+        },
+        "ridge": {
+          "mae_kwh": 0.46892314354381653,
+          "rmse_kwh": 0.4978405528537118
+        },
+        "hist_gradient_boosting": {
+          "mae_kwh": 0.46437859433056417,
+          "rmse_kwh": 0.6328389912955511
+        }
+      },
+      "test_metrics": {
+        "lag1": {
+          "mae_kwh": 3.9490724926470593,
+          "rmse_kwh": 5.1830672096378185
+        },
+        "lag7": {
+          "mae_kwh": 3.1938788292483657,
+          "rmse_kwh": 5.570090070315389
+        },
+        "mean7": {
+          "mae_kwh": 3.8560629605275447,
+          "rmse_kwh": 4.737447242224327
+        },
+        "ridge": {
+          "mae_kwh": 3.140296766649018,
+          "rmse_kwh": 4.274948687677739
+        },
+        "hist_gradient_boosting": {
+          "mae_kwh": 3.231942869472113,
+          "rmse_kwh": 5.185525664053719
+        }
+      }
+    },
+    "Nursery": {
+      "n_train": 75,
+      "n_validation": 61,
+      "n_test": 61,
+      "selected_on_validation": "lag1",
+      "validation_metrics": {
+        "lag1": {
+          "mae_kwh": 0.2469088633879781,
+          "rmse_kwh": 0.6289231942068619
+        },
+        "lag7": {
+          "mae_kwh": 0.281777464708561,
+          "rmse_kwh": 0.738687523028234
+        },
+        "mean7": {
+          "mae_kwh": 0.27442735125552964,
+          "rmse_kwh": 0.48950195346474445
+        },
+        "ridge": {
+          "mae_kwh": 1.0781221899032587,
+          "rmse_kwh": 1.3725623805881813
+        },
+        "hist_gradient_boosting": {
+          "mae_kwh": 1.0380070606231746,
+          "rmse_kwh": 1.2980433530179445
+        }
+      },
+      "test_metrics": {
+        "lag1": {
+          "mae_kwh": 2.7842640377959924,
+          "rmse_kwh": 3.9171154156207972
+        },
+        "lag7": {
+          "mae_kwh": 2.378049631876138,
+          "rmse_kwh": 3.712183057430894
+        },
+        "mean7": {
+          "mae_kwh": 2.7147789458365867,
+          "rmse_kwh": 3.4176468962714712
+        },
+        "ridge": {
+          "mae_kwh": 2.191129155240485,
+          "rmse_kwh": 3.0120844837563703
+        },
+        "hist_gradient_boosting": {
+          "mae_kwh": 2.441647904578475,
+          "rmse_kwh": 3.3888581070320556
+        }
+      }
+    }
+  },
+  "limits": "Derived daily totals, not new raw meter acquisition; two buildings only; no real control intervention, occupancy verification, or independently measured savings."
+}
